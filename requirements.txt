@@ -1,0 +1,30 @@
+# Core Framework
+fastapi==0.115.0
+uvicorn==0.30.3
+
+# Configuration & Utilities
+python-dotenv==1.0.1
+python-dateutil==2.9.0.post0
+
+# Task Queue
+celery==5.4.0
+redis==5.0.4
+
+# Email & DNS Validation
+email-validator==2.2.0
+dnspython==2.7.0
+
+# Templating & HTTP
+jinja2==3.1.4
+httpx==0.27.0
+
+# Optional Enhancements
+aiofiles==24.1.0
+aiosmtplib==3.0.1
+reportlab==4.2.2
+python-multipart==0.0.9
+
+pandas 
+openpyxl
+openai==1.52.0
+premailer

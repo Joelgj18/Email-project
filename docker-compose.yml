@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  redis9600:
+    image: redis:alpine
+    container_name: redis9600
+    command: ["redis-server", "--port", "9600"]
+    ports:
+      - "9600:9600"
+    restart: always
+
+  api:
+    build: .
+    container_name: email_api
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8500 --reload
+    volumes:
+      - .:/app
+    ports:
+      - "8500:8500"
+    env_file:
+      - .env
+    environment:
+      - REDIS_URL=redis://redis9600:9600/0
+    depends_on:
+      - redis9600
+
+  worker:
+    build: .
+    container_name: email_worker
+    command: celery -A app.celery_worker.celery_app worker --loglevel=info
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    environment:
+      - REDIS_URL=redis://redis9600:9600/0
+    depends_on:
+      - redis9600

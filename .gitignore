@@ -1,0 +1,38 @@
+# 🔐 Environment files
+.env
+.env.*
+exports/
+*.env
+
+# 🐍 Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.sqlite3
+
+# 🧪 Virtual Environment
+.venv/
+venv/
+env/
+
+# 📦 Distribution / build
+build/
+dist/
+*.egg-info/
+
+# 🐳 Docker
+*.log
+docker-compose.override.yml
+
+# 💻 VS Code
+.vscode/
+
+# 🖼 OS files
+.DS_Store
+Thumbs.db
+
+# 🚫 Temporary / backup files
+*~
+*.bak
+*- Copy.py

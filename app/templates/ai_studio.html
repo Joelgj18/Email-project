@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Email Studio</title>
+  <link rel="stylesheet" href="/static/css/ai_studio.css" />
+  <script src="/static/js/ai_studio.js" defer></script>
+</head>
+<body>
+  <div class="studio-container">
+    <h1>🎨AI Email Studio</h1>
+    <form method="post" class="form-card">
+      <label>Occasion</label>
+      <input type="text" name="occasion" placeholder="e.g., Diwali Offer, Corporate Catering" required value="{{ occasion or '' }}">
+
+      <label>Tone</label>
+      <select name="tone">
+        <option value="friendly" {% if tone == 'friendly' %}selected{% endif %}>Friendly</option>
+        <option value="formal" {% if tone == 'formal' %}selected{% endif %}>Formal</option>
+        <option value="festive" {% if tone == 'festive' %}selected{% endif %}>Festive</option>
+        <option value="professional" {% if tone == 'professional' %}selected{% endif %}>Professional</option>
+      </select>
+
+      <label>Language</label>
+      <input type="text" name="language" placeholder="e.g., English, Tamil" value="{{ language or 'english' }}">
+
+      <label>Content / Key Points</label>
+      <textarea name="content" rows="4" placeholder="Describe what the email should include" required>{{ content or '' }}</textarea>
+
+      <button type="submit">⚡ Generate Email</button>
+    </form>
+
+    {% if result %}
+    <div class="output-card">
+      <h2>🎯 Subject: {{ result.subject }}</h2>
+      <div class="buttons">
+        <button onclick="copyHTML()">📋 Copy HTML</button>
+        <a href="/download-html/{{ filename }}" class="download-btn">⬇️ Download HTML</a>
+      </div>
+
+      <h3>🧾 HTML Code</h3>
+      <pre id="htmlCode">{{ result.html_body | e }}</pre>
+
+      <h3>🖼️ Live Preview</h3>
+      <iframe srcdoc="{{ result.html_body | replace('"', '&quot;') }}"></iframe>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>

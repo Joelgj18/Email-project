@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📧Email Dashboard</title>
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+  <script src="/static/js/dashboard.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <h1>📧Email Marketing Console</h1>
+
+    <div class="tabs">
+      <button onclick="showTab('generate')">✨ AI Generator</button>
+      <button onclick="showTab('send')">📤 Send Email</button>
+      <button onclick="showTab('bulk')">📊 Bulk Upload</button>
+      <button onclick="showTab('track')">📈 Tracking</button>
+    </div>
+
+    <!-- AI Generator -->
+    <div id="generate" class="tab active">
+      <form method="post" action="/generate-ai">
+        <input type="text" name="occasion" placeholder="Occasion" required>
+        <input type="text" name="tone" value="friendly">
+        <input type="text" name="language" value="english">
+        <textarea name="content" rows="4" placeholder="Key points"></textarea>
+        <button type="submit">⚡ Generate</button>
+      </form>
+    </div>
+
+    <!-- Send Email -->
+    <div id="send" class="tab">
+      <form method="post" action="/send-email">
+        <input type="text" name="to" placeholder="Recipient emails" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+        <textarea name="body" rows="6" placeholder="Email body (HTML or text)"></textarea>
+        <button type="submit">📨 Send Email</button>
+      </form>
+    </div>
+
+    <!-- Bulk Upload -->
+    <div id="bulk" class="tab">
+      <form method="post" enctype="multipart/form-data" action="/send-bulk">
+        <input type="file" name="file" accept=".xlsx,.csv" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+        <textarea name="html_body" rows="4" placeholder="Email body (HTML optional)"></textarea>
+        <button type="submit">📊 Upload & Send</button>
+      </form>
+    </div>
+
+    <!-- Tracking -->
+    <div id="track" class="tab">
+      <h2>📈 Sent Emails</h2>
+      <table>
+        <tr><th>To</th><th>Subject</th><th>Status</th><th>Sent At</th></tr>
+        {% for e in emails %}
+        <tr>
+          <td>{{ e.to }}</td>
+          <td>{{ e.subject }}</td>
+          <td>{{ e.status }}</td>
+          <td>{{ e.sent_at }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</body>
+</html>
